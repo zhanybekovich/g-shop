@@ -14,62 +14,92 @@ if (!API_URL) {
 }
 
 export const AuthProvider = ({ children }) => {
-  const [isInitializing, setIsInitializing] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [authToken, setAuthToken] = useState(null);
   const router = useRouter();
 
-  const saveToken = (token) => {
-    Cookies.set("authToken", token, { expires: 7 });
-    setAuthToken(token);
-  };
-
   useEffect(() => {
     const token = Cookies.get("authToken");
-    if (token) setAuthToken(token);
-    setIsInitializing(false);
+    if (token) {
+      setAuthToken(token);
+    }
+    setIsLoading(false);
   }, []);
 
-  const handleAuth = async (endpoint, payload, successMsg) => {
+  const login = async (email, password) => {
     setIsLoading(true);
     try {
-      const res = await axios.post(`${API_URL}/${endpoint}`, payload, {
-        headers: { "Content-Type": "application/json" },
-      });
-      saveToken(res.data.access_token);
-      toast.success(successMsg);
+      const res = await axios.post(
+        `${API_URL}/login`,
+        { email, password },
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+      Cookies.set("authToken", res.data.access_token, { expires: 7 });
+      setAuthToken(res.data.access_token);
+      toast.success("Login successful");
       router.push("/");
     } catch (err) {
-      const errorMessage =
-        err.response?.data?.message || err.message || "Something went wrong";
-      toast.error(errorMessage);
+      toast.error(err.response?.data?.message || "Something went wrong");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const login = (email, password) =>
-    handleAuth("login", { email, password }, "Login successful");
+  const register = async (name, email, password, password_confirmation) => {
+    setIsLoading(true);
+    try {
+      const res = await axios.post(`${API_URL}/register`, {
+        name,
+        email,
+        password,
+        password_confirmation,
+      });
 
-  const register = (name, email, password, password_confirmation) =>
-    handleAuth(
-      "register",
-      { name, email, password, password_confirmation },
-      "Registration successful"
-    );
+      if (res.status !== 201) {
+        toast.error("Registration failed");
+        router.push("/auth?mode=register");
+        return;
+      }
 
-  const logout = () => {
-    Cookies.remove("authToken");
-    setAuthToken(null);
-    toast.success("Logout successful");
-    router.push("/");
+      Cookies.set("authToken", res.data.access_token, { expires: 7 });
+      setAuthToken(res.data.access_token);
+      toast.success("Registration successful");
+      router.push("/");
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Registration failed");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const logout = async () => {
+    setIsLoading(true);
+    try {
+      await axios.post(
+        `${API_URL}/logout`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${authToken}` },
+        }
+      );
+    } catch (err) {
+      console.error("Logout error", err);
+    } finally {
+      Cookies.remove("authToken");
+      setAuthToken(null);
+      setIsLoading(false);
+      toast.success("Logout successful");
+      router.push("/");
+    }
   };
 
   return (
     <AppContext.Provider
       value={{ login, register, logout, isLoading, authToken }}
     >
-      {isInitializing ? <Loader /> : children}
+      {isLoading ? <Loader /> : children}
     </AppContext.Provider>
   );
 };
