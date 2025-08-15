@@ -6,7 +6,7 @@ async function Header() {
 
   return (
     <header className="bg-white py-4 shadow-sm">
-      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto">
         <Navbar appInfo={appInfo} />
       </div>
     </header>

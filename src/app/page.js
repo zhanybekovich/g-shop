@@ -1,11 +1,16 @@
+import Banners from "@/components/Banners";
+import Banner from "@/components/Banners";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
+import { getBanners } from "@/services/apiServices";
 
-export default function Home() {
+export default async function Home() {
+  const banners = await getBanners();
+  const { homepage_top, homepage_bottom } = banners;
   return (
     <>
-      <h1>Hello</h1>
-      <Button variant="destructive">Button</Button>
+      <section className="hidden md:block container py-11">
+        <Banners banners={homepage_top} />
+      </section>
     </>
   );
 }

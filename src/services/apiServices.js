@@ -9,3 +9,13 @@ export async function getAppInfo() {
     throw error;
   }
 }
+
+export async function getBanners() {
+  try {
+    const res = await api.get("/banners");
+    return res.data.data;
+  } catch (error) {
+    console.log(error);
+    throw new Error(error);
+  }
+}
