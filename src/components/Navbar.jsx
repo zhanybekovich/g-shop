@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Logo from "./Logo";
-import { Menu, User } from "lucide-react";
+import { Menu, ShoppingCart, User } from "lucide-react";
 import { useState } from "react";
 import {
   DropdownMenu,
@@ -55,6 +55,13 @@ export default function Navbar({ appInfo }) {
           </li>
         </ul>
       </nav>
+
+      <p className="pr-4 mr-4 relative">
+        <ShoppingCart className="w-4 h-4" />
+        <span className="absolute -top-2 right-0 bg-green-600 w-[20px] h-[20px] rounded-full flex items-center justify-center text-xs font-medium text-white">
+          0
+        </span>
+      </p>
 
       <div>
         <DropdownMenu>
