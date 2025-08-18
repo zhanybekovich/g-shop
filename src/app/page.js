@@ -1,15 +1,38 @@
 import Banners from "@/components/Banners";
-import Banner from "@/components/Banners";
-import { Button } from "@/components/ui/button";
-import { getBanners } from "@/services/apiServices";
+import ProductCard from "@/components/ProductCard";
+import { getBanners, getProducts } from "@/services/apiServices";
+import { ChevronsRight } from "lucide-react";
+import Link from "next/link";
 
 export default async function Home() {
   const banners = await getBanners();
+  const products = await getProducts();
   const { homepage_top, homepage_bottom } = banners;
   return (
     <>
       <section className="hidden md:block container py-11">
         <Banners banners={homepage_top} />
+      </section>
+      <section className="py-11">
+        <div className="container mx-auto">
+          <h2 className="text-2xl mb-8 font-bold text-green-600">
+            Latest Arrivals
+          </h2>
+          <div className="grid grid-cols-1 gap-8 md:gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-8">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          <div className="flex justify-center">
+            <Link
+              href={"/shop"}
+              className="bg-green-600 flex items-center gap-2 text-white px-8 py-2 rounded-lg hover:bg-green-700 transition-colors duration-300"
+            >
+              See All Products
+              <ChevronsRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
       </section>
     </>
   );

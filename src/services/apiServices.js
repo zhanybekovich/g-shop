@@ -19,3 +19,13 @@ export async function getBanners() {
     throw new Error(error);
   }
 }
+
+export async function getProducts() {
+  try {
+    const res = await api.get("/products");
+    return res.data.data;
+  } catch (error) {
+    console.log(error);
+    throw new Error(error);
+  }
+}
