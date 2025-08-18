@@ -15,8 +15,8 @@ export default async function Home() {
       </section>
       <section className="py-11">
         <div className="container mx-auto">
-          <h2 className="text-2xl mb-8 font-bold text-green-600">
-            Latest Arrivals
+          <h2 className="text-2xl md:text-3xl mb-8 font-bold text-green-600">
+            Discover Products
           </h2>
           <div className="grid grid-cols-1 gap-8 md:gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-8">
             {products.map((product) => (
