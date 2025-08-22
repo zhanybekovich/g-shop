@@ -34,6 +34,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <section className="hidden md:block container py-11">
+        <Banners banners={homepage_bottom} />
+      </section>
     </>
   );
 }
