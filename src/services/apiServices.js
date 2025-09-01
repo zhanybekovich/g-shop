@@ -29,3 +29,13 @@ export async function getProducts() {
     throw new Error(error);
   }
 }
+
+export async function getPage(slug) {
+  try {
+    const res = await api.get(`/${slug}`);
+    return res.data.data;
+  } catch (error) {
+    console.log(error);
+    throw new Error(error);
+  }
+}
