@@ -19,13 +19,13 @@ export default async function Home() {
             Discover Products
           </h2>
           <div className="grid grid-cols-1 gap-8 md:gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-8">
-            {products.map((product) => (
+            {products.data.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
           <div className="flex justify-center">
             <Link
-              href={"/shop"}
+              href={"/products"}
               className="bg-green-600 flex items-center gap-2 text-white px-8 py-2 rounded-lg hover:bg-green-700 transition-colors duration-300"
             >
               See All Products

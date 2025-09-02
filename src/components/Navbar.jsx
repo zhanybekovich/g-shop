@@ -44,12 +44,18 @@ export default function Navbar({ appInfo }) {
             </Link>
           </li>
           <li>
-            <Link href="/shop" className="text-gray-500 hover:text-gray-700">
+            <Link
+              href="/products"
+              className="text-gray-500 hover:text-gray-700"
+            >
               Shop
             </Link>
           </li>
           <li>
-            <Link href="/about" className="text-gray-500 hover:text-gray-700">
+            <Link
+              href="/about-us"
+              className="text-gray-500 hover:text-gray-700"
+            >
               About
             </Link>
           </li>
