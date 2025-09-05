@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { getProducts } from "@/services/apiServices";
 import ProductCard from "@/components/ProductCard";
-import Link from "next/link";
 import Loader from "@/components/Loader";
 
 export default function Products() {
