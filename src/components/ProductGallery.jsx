@@ -4,9 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 export default function ProductGallery({ product }) {
-  const [selectedImage, setSelectedImage] = useState(
-    product.images?.[0]"
-  );
+  const [selectedImage, setSelectedImage] = useState(product.images[0]);
 
   return (
     <div className="flex flex-col gap-4">
