@@ -48,7 +48,7 @@ export default function Products() {
             </button>
 
             {meta.links
-              .filter((link) => !isNaN(link.label)) // оставляем только числа
+              .filter((link) => !isNaN(link.label))
               .map((link, idx) => (
                 <button
                   key={idx}

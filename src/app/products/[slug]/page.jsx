@@ -2,6 +2,7 @@ import { getProduct } from "@/services/apiServices";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ProductGallery from "@/components/ProductGallery";
+import AddToCartBtn from "@/components/AddToCartBtn";
 
 export default async function ProductPage({ params }) {
   const { slug } = params;
@@ -27,9 +28,7 @@ export default async function ProductPage({ params }) {
           <CardContent>
             <p className="text-gray-600 mb-4">{product.description}</p>
             <p className="text-3xl font-semibold mb-6">${product.price}</p>
-            <Button size="lg" className="w-full">
-              Добавить в корзину
-            </Button>
+            <AddToCartBtn />
           </CardContent>
         </div>
       </Card>
