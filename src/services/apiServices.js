@@ -49,3 +49,13 @@ export async function getCategories() {
     throw new Error(error);
   }
 }
+
+export async function getProduct(slug) {
+  try {
+    const res = await api.get(`/products/${slug}`);
+    console.log(res);
+    return res.data.data;
+  } catch (error) {
+    console.log(error);
+  }
+}

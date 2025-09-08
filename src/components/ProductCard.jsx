@@ -5,7 +5,7 @@ import Link from "next/link";
 function ProductCard({ product }) {
   return (
     <div className="w-full bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-      <Link href={product.slug}>
+      <Link href={`/products/${product.slug}`}>
         <Image
           className="p-8 object-contain rounded-t-lg mx-auto"
           src={product.thumbnail_url}
@@ -15,7 +15,7 @@ function ProductCard({ product }) {
         />
       </Link>
       <div className="px-5 pb-5 min-h-[230px] flex flex-col justify-between">
-        <Link href={product.slug}>
+        <Link href={`/products/${product.slug}`}>
           <h5 className="text-lg font-semibold tracking-tight text-gray-900 hover:text-green-600 transition-colors duration-300 mb-4 dark:text-white">
             {product.name}
           </h5>
