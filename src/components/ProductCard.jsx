@@ -44,7 +44,7 @@ function ProductCard({ product }) {
             )}
           </p>
 
-          <AddToCartBtn />
+          <AddToCartBtn product={product} />
         </div>
       </div>
     </div>

@@ -11,8 +11,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuthHook } from "@/context/AuthProvider";
+import { useCartStore } from "@/store/cartStore";
 
 export default function Navbar({ appInfo }) {
+  const totalQty = useCartStore((state) => state.totalQty());
+
   const [menuOpen, setMenuOpen] = useState(false);
   const { authToken, logout } = useAuthHook();
 
@@ -63,9 +66,10 @@ export default function Navbar({ appInfo }) {
       </nav>
 
       <p className="pr-4 mr-4 relative">
-        <ShoppingCart className="w-4 h-4" />
+        <ShoppingCart className="w-5 h-5" />
+
         <span className="absolute -top-2 right-0 bg-green-600 w-[20px] h-[20px] rounded-full flex items-center justify-center text-xs font-medium text-white">
-          0
+          {totalQty}
         </span>
       </p>
 
