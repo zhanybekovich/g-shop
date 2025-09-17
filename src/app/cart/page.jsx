@@ -40,8 +40,12 @@ function CartPage() {
 
             <div className="flex items-center space-x-2">
               <button
-                onClick={() => decreaseItem(item.id)} // ➖ уменьшение
-                className="px-2 py-1 bg-yellow-500 text-white rounded"
+                onClick={() => decreaseItem(item.id)}
+                className={`px-2 py-1 rounded text-white 
+    ${
+      item.quantity === 1 ? "bg-gray-300 cursor-not-allowed" : "bg-yellow-500"
+    }`}
+                disabled={item.quantity === 1}
               >
                 -
               </button>
