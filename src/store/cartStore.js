@@ -21,6 +21,27 @@ export const useCartStore = create((set, get) => ({
     });
   },
 
+  decreaseItem: (id) => {
+    set((state) => {
+      const item = state.items.find((i) => i.id === id);
+
+      if (!item) return state; // если товара нет
+
+      if (item.quantity === 1) {
+        // если осталась 1 штука → удалить
+        return {
+          items: state.items.filter((i) => i.id !== id),
+        };
+      }
+
+      return {
+        items: state.items.map((i) =>
+          i.id === id ? { ...i, quantity: i.quantity - 1 } : i
+        ),
+      };
+    });
+  },
+
   removeItem: (id) =>
     set((state) => ({
       items: state.items.filter((i) => i.id !== id),

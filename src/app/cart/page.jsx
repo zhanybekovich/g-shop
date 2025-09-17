@@ -1,0 +1,82 @@
+"use client";
+
+import { useCartStore } from "@/store/cartStore";
+import { ShoppingBasket } from "lucide-react";
+
+function CartPage() {
+  const {
+    items,
+    addItem,
+    decreaseItem, // ✅ правильное название
+    removeItem,
+    clearCart,
+    totalQty,
+    totalPrice,
+  } = useCartStore();
+
+  if (items.length === 0) {
+    return (
+      <div className="p-10 flex items-center gap-4 justify-center text-3xl text-gray-500">
+        <ShoppingBasket className="w-9 h-9" /> Your cart is empty...
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 max-w-2xl mx-auto">
+      <h1 className="text-2xl font-bold mb-4">Your Cart</h1>
+
+      <div className="space-y-4">
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className="flex items-center justify-between border-b pb-2"
+          >
+            <div>
+              <h2 className="font-semibold">{item.name}</h2>
+              <p>${item.price}</p>
+              <p className="text-sm text-gray-500">Quantity: {item.quantity}</p>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => decreaseItem(item.id)} // ➖ уменьшение
+                className="px-2 py-1 bg-yellow-500 text-white rounded"
+              >
+                -
+              </button>
+              <button
+                onClick={() => addItem(item)} // ➕ добавление
+                className="px-2 py-1 bg-green-500 text-white rounded"
+              >
+                +
+              </button>
+              <button
+                onClick={() => removeItem(item.id)} // ❌ удалить весь товар
+                className="px-2 py-1 bg-red-500 text-white rounded"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex justify-between items-center font-semibold">
+        <span>Total items: {totalQty()}</span>
+        <span>Total: ${totalPrice().toFixed(2)}</span>
+      </div>
+
+      <div className="mt-6 flex justify-end">
+        <button
+          onClick={clearCart}
+          className="px-4 py-2 bg-red-600 text-white rounded"
+        >
+          Clear Cart
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default CartPage;

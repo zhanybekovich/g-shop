@@ -65,13 +65,13 @@ export default function Navbar({ appInfo }) {
         </ul>
       </nav>
 
-      <p className="pr-4 mr-4 relative">
+      <Link href={"/cart"} className="pr-4 mr-4 relative">
         <ShoppingCart className="w-5 h-5" />
 
         <span className="absolute -top-2 right-0 bg-green-600 w-[20px] h-[20px] rounded-full flex items-center justify-center text-xs font-medium text-white">
           {totalQty}
         </span>
-      </p>
+      </Link>
 
       <div>
         <DropdownMenu>
