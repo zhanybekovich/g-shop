@@ -2,6 +2,7 @@
 
 import { useCartStore } from "@/store/cartStore";
 import { ShoppingBasket } from "lucide-react";
+import Link from "next/link";
 
 function CartPage() {
   const {
@@ -71,13 +72,23 @@ function CartPage() {
         <span>Total: ${totalPrice().toFixed(2)}</span>
       </div>
 
-      <div className="mt-6 flex justify-end">
+      <div className="mt-6 mb-14 flex justify-end">
         <button
           onClick={clearCart}
           className="px-4 py-2 bg-red-600 text-white rounded"
         >
           Clear Cart
         </button>
+      </div>
+
+      <div className="flex flex-col justify-center items-center gap-8 pb-8">
+        <h4 className="text-3xl font-bold uppercase">Ready to checkout?</h4>
+        <Link
+          href="/checkout"
+          className="px-4 py-2 bg-green-500 hover:bg-green-600 transition-all text-white rounded"
+        >
+          Proceed to Checkout
+        </Link>
       </div>
     </div>
   );
