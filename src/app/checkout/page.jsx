@@ -49,7 +49,7 @@ function CheckoutPage() {
     setLoading(true);
 
     try {
-      await axios.post("http://goshop-new.test/api/orders", payload, {
+      await axios.post("https://goshop.leader.kg/api/orders", payload, {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,

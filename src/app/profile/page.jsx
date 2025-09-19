@@ -20,7 +20,7 @@ function Profile() {
       }
 
       try {
-        const res = await axios.get("http://goshop-new.test/api/user", {
+        const res = await axios.get("https://goshop.leader.kg/api/user", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
