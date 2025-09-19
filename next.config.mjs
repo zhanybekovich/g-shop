@@ -9,6 +9,13 @@ const nextConfig = {
         pathname: "**",
         search: "",
       },
+      {
+        protocol: "http",
+        hostname: "goshop-new.test",
+        port: "",
+        pathname: "**",
+        search: "",
+      },
     ],
   },
 };

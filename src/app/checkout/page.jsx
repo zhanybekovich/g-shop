@@ -5,11 +5,12 @@ import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 import { useCartStore } from "@/store/cartStore";
 import { useState } from "react";
-import Link from "next/link";
 
 function CheckoutPage() {
   const { items, totalPrice, clearCart } = useCartStore();
   const [loading, setLoading] = useState(false);
+  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [phone, setPhone] = useState(""); // новое поле
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
@@ -19,14 +20,26 @@ function CheckoutPage() {
       return;
     }
 
+    if (!deliveryAddress.trim()) {
+      toast.error("Please enter a delivery address");
+      return;
+    }
+
+    if (!phone.trim()) {
+      toast.error("Please enter a phone number");
+      return;
+    }
+
     const payload = {
       items: items.map((item) => ({
         product_id: item.id,
         quantity: item.quantity,
       })),
+      delivery_address: deliveryAddress,
+      phone: phone, // добавили телефон
     };
 
-    const token = Cookies.get("authToken"); // берём токен из cookie
+    const token = Cookies.get("authToken");
 
     if (!token) {
       toast.error("You must be logged in to place an order");
@@ -36,19 +49,17 @@ function CheckoutPage() {
     setLoading(true);
 
     try {
-      const res = await axios.post(
-        "https://goshop.leader.kg/api/orders",
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`, // передаем токен
-          },
-        }
-      );
+      await axios.post("http://goshop-new.test/api/orders", payload, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       toast.success("Order placed successfully!");
       clearCart();
+      setDeliveryAddress("");
+      setPhone(""); // очищаем телефон
     } catch (err) {
       console.error(err);
       toast.error(err.response?.data?.message || "Something went wrong");
@@ -90,6 +101,30 @@ function CheckoutPage() {
 
       {/* Форма покупателя */}
       <form onSubmit={handlePlaceOrder} className="space-y-4">
+        {/* Адрес доставки */}
+        <div>
+          <label className="block mb-1 font-medium">Delivery Address</label>
+          <input
+            type="text"
+            value={deliveryAddress}
+            onChange={(e) => setDeliveryAddress(e.target.value)}
+            className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            placeholder="Enter your delivery address"
+          />
+        </div>
+
+        {/* Телефон */}
+        <div>
+          <label className="block mb-1 font-medium">Phone Number</label>
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            placeholder="+996 700 123 456"
+          />
+        </div>
+
         <button
           type="submit"
           disabled={loading}

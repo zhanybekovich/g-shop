@@ -10,9 +10,7 @@ export const useCartStore = create((set, get) => ({
       if (exists) {
         return {
           items: state.items.map((i) =>
-            i.id === item.id
-              ? { ...i, quantity: i.quantity + 1 } // всегда +1 при добавлении
-              : i
+            i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
           ),
         };
       }
@@ -25,10 +23,9 @@ export const useCartStore = create((set, get) => ({
     set((state) => {
       const item = state.items.find((i) => i.id === id);
 
-      if (!item) return state; // если товара нет
+      if (!item) return state;
 
       if (item.quantity === 1) {
-        // если осталась 1 штука → удалить
         return {
           items: state.items.filter((i) => i.id !== id),
         };
