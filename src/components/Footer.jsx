@@ -57,6 +57,7 @@ async function Footer() {
               >
                 <span className="sr-only">{item.name}</span>
                 <Image
+                  style={{ width: "30px", height: "30px" }}
                   src={item.icon_url}
                   alt={item.name}
                   width={30}

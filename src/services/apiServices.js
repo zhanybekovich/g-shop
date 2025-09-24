@@ -53,7 +53,6 @@ export async function getCategories() {
 export async function getProduct(slug) {
   try {
     const res = await api.get(`/products/${slug}`);
-    console.log(res);
     return res.data.data;
   } catch (error) {
     console.log(error);

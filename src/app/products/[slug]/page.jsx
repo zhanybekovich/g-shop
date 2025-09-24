@@ -3,8 +3,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCartBtn from "@/components/AddToCartBtn";
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const slug = (await params).slug;
+
+  // fetch post information
+  const product = await getProduct(slug);
+
+  return {
+    title: product.name,
+    description: product.description,
+  };
+}
+
 export default async function ProductPage({ params }) {
-  const { slug } = params;
+  const { slug } = await params;
   const product = await getProduct(slug);
 
   if (!product) {
@@ -56,7 +68,7 @@ export default async function ProductPage({ params }) {
                 </span>
               )}
             </p>
-            <AddToCartBtn />
+            <AddToCartBtn product={product} />
           </CardContent>
         </div>
       </Card>

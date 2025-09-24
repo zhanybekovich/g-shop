@@ -16,6 +16,7 @@ export default function ProductGallery({ product }) {
           fill
           className="object-contain object-center"
           sizes="(max-width: 768px) 100vw, 50vw"
+          priority
         />
       </div>
 
@@ -36,6 +37,7 @@ export default function ProductGallery({ product }) {
                 fill
                 className="object-cover object-center"
                 sizes="80px"
+                priority
               />
             </button>
           )

@@ -1,8 +1,18 @@
 import Banners from "@/components/Banners";
 import ProductCard from "@/components/ProductCard";
-import { getBanners, getProducts } from "@/services/apiServices";
+import { getAppInfo, getBanners, getProducts } from "@/services/apiServices";
 import { ChevronsRight } from "lucide-react";
 import Link from "next/link";
+
+export async function generateMetadata() {
+  // fetch post information
+  const appInfo = await getAppInfo();
+
+  return {
+    title: `${appInfo.name} - E-Commerce`,
+    description: appInfo.description,
+  };
+}
 
 export default async function Home() {
   const banners = await getBanners();
@@ -33,7 +43,6 @@ export default async function Home() {
             </Link>
           </div>
         </div>
-        
       </section>
       <section className="hidden md:block container py-11">
         <Banners banners={homepage_bottom} />

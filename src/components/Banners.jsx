@@ -24,6 +24,7 @@ function Banners({ banners }) {
                 alt={banner.title}
                 fill
                 className="object-cover object-center"
+                priority
               />
             </Link>
           </CarouselItem>
