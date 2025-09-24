@@ -1,5 +1,17 @@
 import { getPage } from "@/services/apiServices";
 
+export async function generateMetadata({ params, searchParams }, parent) {
+  const slug = (await params).slug;
+
+  // fetch post information
+  const page = await getPage(slug);
+
+  return {
+    title: page.title,
+    description: page.description,
+  };
+}
+
 export default async function Page({ params }) {
   const { slug } = await params;
   const page = await getPage(slug);
